@@ -1,17 +1,54 @@
-name: Build CASHMERE EXE
-on: [push]
+name: Build Cashmere Windows Installer
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: windows-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: pip install pyinstaller Pillow
-      - run: python -c "from PIL import Image; Image.open('icon.png').save('icon.ico')"
-      - run: pyinstaller --onefile --windowed --name "CASHMERE-Money-Lending" --icon=icon.ico app.py
-      - uses: actions/upload-artifact@v4
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install pyinstaller pywebview pillow
+
+      - name: Convert cashmere_icon.png to cashmere.ico
+        run: |
+          python -c "from PIL import Image; img=Image.open('cashmere_icon.png'); img.save('cashmere.ico', format='ICO', sizes=[(256,256),(128,128),(64,64),(48,48),(32,32),(16,16)])"
+
+      - name: Inject MASTER_SECRET
+        shell: pwsh
+        run: |
+          Set-Content -Path "_secret.py" -Value "SECRET = `"$env:MASTER_SECRET`""
+        env:
+          MASTER_SECRET: ${{ secrets.MASTER_SECRET }}
+
+      - name: Build Cashmere.exe with PyInstaller
+        run: |
+          pyinstaller --noconfirm --onefile --windowed --name "Cashmere" --icon="cashmere.ico" --add-data "index.html;." main.py
+
+      - name: Compile Inno Setup Installer
+        run: |
+          iscc installer.iss
+
+      - name: Publish Permanent Release
+        uses: softprops/action-gh-release@v2
         with:
-          name: CASHMERE-EXE
-          path: dist/*.exe
+          tag_name: v1.0.${{ github.run_number }}
+          name: Cashmere Money Lending v1.0.${{ github.run_number }}
+          files: Output/Cashmere_Setup.exe
+          make_latest: true
+          
