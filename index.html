@@ -1,34 +1,30 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+<meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cashmere</title>
+<title>Cashmere Money Lending - Enterprise</title>
 <style>
-*{box-sizing:border-box}body{font-family:Arial;margin:0;background:#eef3ee;padding-bottom:130px}
-.loginScreen{position:fixed;top:0;left:0;width:100%;height:100%;background:#0b3d20;display:flex;align-items:center;justify-content:center;z-index:9999}
-.loginBox{background:white;padding:20px;border-radius:16px;width:90%;max-width:380px;text-align:center}
-.receiptScreen{position:fixed;top:0;left:0;width:100%;height:100%;background:#fff;display:none;z-index:10000;overflow:auto;padding:16px}
-.btn{width:100%;padding:12px;border:none;border-radius:7px;color:white;font-weight:bold;margin-top:6px;cursor:pointer}
+*{box-sizing:border-box}
+body{font-family:Arial,sans-serif;margin:0;background:#eef3ee;padding-bottom:30px}
+.loginScreen{position:fixed;inset:0;background:#0b3d20;display:flex;align-items:center;justify-content:center;z-index:9999}
+.licenseScreen{position:fixed;inset:0;background:#062e1a;display:none;align-items:center;justify-content:center;z-index:20000}
+.loginBox{background:#fff;padding:20px;border-radius:16px;width:92%;max-width:380px;text-align:center}
+.receiptScreen{position:fixed;inset:0;background:#fff;display:none;z-index:10000;overflow:auto;padding:16px}
+.topBar{background:#062e1a;padding:10px 14px;position:sticky;top:0;z-index:500;display:flex;justify-content:space-between;align-items:center;color:#fff}
+.topNav{background:#fff;border-bottom:2px solid #0b5c2f;padding:8px 10px;display:flex;gap:6px;overflow-x:auto;position:sticky;top:54px;z-index:490;box-shadow:0 2px 6px rgba(0,0,0,0.08)}
+.topNav button{white-space:nowrap;padding:8px 12px;border:none;border-radius:20px;background:#e8f5e9;color:#062e1a;font-weight:bold;font-size:12px;cursor:pointer}
+.topNav button.active{background:#0b5c2f!important;color:#fff!important}
+.card{background:#fff;margin:12px auto;padding:16px;border-radius:12px;width:95%;max-width:680px;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+.btn{width:100%;padding:12px;border:none;border-radius:8px;color:#fff;font-weight:bold;margin-top:6px;cursor:pointer}
 .btn-green{background:#0b5c2f}.btn-blue{background:#0a4ea3}.btn-orange{background:#e67e22}.btn-purple{background:#6a1b9a}.btn-red{background:#c62828}
-.topBar{background:#062e1a;padding:12px;text-align:center;position:sticky;top:0;z-index:100}
-.center-brand{font-weight:900;font-size:18px;color:white}
-.center-brand small{display:block;font-size:13px;margin-top:3px;color:#3b82f6!important;font-weight:800}
-.blue-name{color:#3b82f6!important}
-.card{background:white;margin:10px auto;padding:16px;border-radius:12px;width:94%;max-width:580px}
-input,select,textarea{width:100%;padding:11px;margin:4px 0 6px;border:1px solid #999;border-radius:6px}
+input,select,textarea{width:100%;padding:10px;margin:4px 0 8px;border:1px solid #bbb;border-radius:6px}
 .calcBox{background:#e8f5e9;border:2px solid #0b5c2f;padding:10px;border-radius:8px;margin:8px 0;text-align:center}
 .kpi{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
 .kpi div{background:#f7f7f7;padding:10px;border-radius:8px;border-left:4px solid #0b5c2f;text-align:center}
-table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid #ccc;padding:5px}th{background:#0b5c2f;color:white}
-.bottomNav{position:fixed;bottom:0;left:0;width:100%;background:white;display:flex;box-shadow:0 -2px 10px rgba(0,0,0,0.2);z-index:999;border-top:2px solid #0b5c2f}
-.bottomNav button{flex:1;padding:10px 2px;border:none;background:#e0e0e0;font-weight:bold;font-size:11px;margin:1px}
-.bottomNav button.active{background:#0b5c2f!important;color:white!important;border-bottom:4px solid yellow!important}
-.bottomNav2{position:fixed;bottom:48px;left:0;width:100%;background:#062e1a;display:flex;z-index:998}
-.bottomNav2 button{flex:1;padding:9px 2px;border:none;background:#062e1a;color:white;font-weight:bold;font-size:11px;margin:1px}
-.bottomNav2 button.active{background:#e67e22!important;color:white!important}
-.smallBtn{padding:4px 7px;border:none;border-radius:4px;color:white;font-size:11px;cursor:pointer}
-.waBtn{background:#25D366;color:white;border:none;padding:8px 10px;border-radius:6px;font-weight:bold;cursor:pointer;font-size:12px}
-.licenseScreen{position:fixed;top:0;left:0;width:100%;height:100%;background:#062e1a;display:none;align-items:center;justify-content:center;z-index:20000}
+table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid #ccc;padding:6px}th{background:#0b5c2f;color:#fff}
+.smallBtn{padding:4px 8px;border:none;border-radius:4px;color:#fff;font-size:11px;cursor:pointer}
+.waBtn{background:#25D366;color:#fff;border:none;padding:6px 10px;border-radius:6px;font-weight:bold;cursor:pointer;font-size:11px}
 .searchBox{background:#fffde7;border:1px solid #ffcc33;padding:8px;border-radius:8px;margin:8px 0}
 .filterRow{display:flex;gap:6px}.filterRow input,.filterRow select{flex:1}
 .scoreGreen{background:#d4edda;color:#155724;font-weight:900;padding:3px 6px;border-radius:10px}
@@ -37,7 +33,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid 
 .scoreNew{background:#e2e3e5;color:#383d41;font-weight:900;padding:3px 6px;border-radius:10px}
 .profitBox{background:#fff8e1;border:2px solid #ffcc33;padding:10px;border-radius:10px;margin:10px 0}
 .midBox{background:#0f172a;color:#38bdf8;font-family:monospace;font-size:16px;font-weight:bold;padding:10px;border-radius:8px;margin:8px 0;letter-spacing:1px}
-@media print{body{padding-bottom:0}.bottomNav,.bottomNav2,.topBar,.noPrint{display:none!important}.card{width:100%;max-width:100%}}
+@media print{body{padding:0}.topNav,.topBar,.noPrint{display:none!important}.card{width:100%;max-width:100%;box-shadow:none}}
 </style>
 </head>
 <body>
@@ -56,11 +52,10 @@ table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid 
 <div id="loginScreen" class="loginScreen">
   <div class="loginBox">
     <h2 id="loginTitle" style="color:#0b5c2f">💰 CASHMERE MONEY LENDING</h2>
-    <p>Savvy-soft Technologies - Tel: 0770960837</p>
+    <p style="font-size:12px">Savvy-soft Technologies - Tel: 0770960837</p>
     <p id="licStatusText" style="font-size:11px;color:#0b5c2f;font-weight:bold"></p>
     <input id="loginPass" type="password" placeholder="Enter Password: 1234" value="1234">
-    <button class="btn btn-green" onclick="if((document.getElementById('loginPass').value||'').trim()===(window.SET&&SET.pass||'1234')){document.getElementById('loginScreen').style.display='none';if(typeof refreshAll==='function')refreshAll();}else{alert('Wrong Password! Default: 1234');}">🔒 UNLOCK ENTERPRISE</button>
-    
+    <button class="btn btn-green" onclick="doLogin()">🔒 UNLOCK ENTERPRISE</button>
     <p style="font-size:11px;color:#888">Default: 1234</p>
   </div>
 </div>
@@ -74,23 +69,38 @@ table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid 
 <div id="exportScreen" class="receiptScreen">
   <h2 style="color:#0b5c2f;text-align:center">📊 EXPORT / IMPORT EXCEL</h2>
   <p id="exportFileName" style="text-align:center;font-size:12px">Cashmere.csv</p>
-  <p style="text-align:center;font-size:12px;color:green"><b>✅ File saved successfully.</b></p>
   <textarea id="exportText" style="height:200px;font-size:11px"></textarea>
-  <button class="btn btn-green" onclick="var ta=document.getElementById('exportText');ta.select();try{document.execCommand('copy');alert('COPIED!');}catch(e){alert('Select All Copy');}">📋 COPY AS BACKUP</button>
+  <button class="btn btn-green" onclick="var ta=document.getElementById('exportText');ta.select();document.execCommand('copy');alert('COPIED!');">📋 COPY AS BACKUP</button>
   <button class="btn" style="background:#666" onclick="document.getElementById('exportScreen').style.display='none'">⬅️ CLOSE</button>
 </div>
 
 <div class="topBar">
-  <div class="center-brand"><span id="topCompany" class="blue-name">CASHMERE MONEY LENDING</span><small id="topPhone">Savvy-soft Technologies - Tel: 0770960837</small><small id="dateTop" style="color:#ccc!important;font-weight:400"></small></div>
-  <button style="position:absolute;right:10px;top:12px;background:#ffcc33;border:none;padding:7px 10px;border-radius:7px;font-weight:bold" onclick="document.getElementById('loginScreen').style.display='flex'">🚪</button>
+  <div>
+    <b id="topCompany" style="color:#60a5fa;font-size:16px">CASHMERE MONEY LENDING</b>
+    <div id="topPhone" style="font-size:11px;color:#d1fae5">Savvy-soft Technologies - Tel: 0770960837</div>
+  </div>
+  <div style="text-align:right">
+    <span id="dateTop" style="font-size:11px;color:#cbd5e1;display:block"></span>
+    <button style="background:#ffcc33;border:none;padding:5px 9px;border-radius:6px;font-weight:bold;font-size:11px;margin-top:2px;cursor:pointer" onclick="document.getElementById('loginScreen').style.display='flex'">🚪 Lock</button>
+  </div>
 </div>
-<div class="bottomNav2"><button id="c1" onclick="goPage('payments')">💰<br>PAYMENTS</button><button id="c2" onclick="goPage('cashbook')">📒<br>CASHBOOK</button><button id="c3" onclick="goPage('history')">🕓<br>HISTORY</button><button id="c4" onclick="goPage('reports')">📊<br>REPORTS</button></div>
-<div class="bottomNav"><button id="b1" class="active" onclick="goPage('dash')">🏠<br>HOME</button><button id="b2" onclick="goPage('clients')">👥<br>CLIENTS</button><button id="b3" onclick="goPage('loans')">💰<br>LOANS</button><button id="b4" onclick="goPage('repay')">💳<br>REPAY</button><button id="b6" onclick="goPage('overdue')">⚠️<br>OVERDUE</button><button id="b5" onclick="goPage('settings')">⚙️<br>SETTINGS</button></div>
+
+<div class="topNav">
+  <button id="b1" class="active" onclick="goPage('dash')">🏠 Dashboard</button>
+  <button id="b2" onclick="goPage('clients')">👥 Clients</button>
+  <button id="b3" onclick="goPage('loans')">💰 Loans</button>
+  <button id="b4" onclick="goPage('repay')">💳 Repay</button>
+  <button id="c1" onclick="goPage('payments')">💵 Payments</button>
+  <button id="c2" onclick="goPage('cashbook')">📒 Cashbook</button>
+  <button id="c3" onclick="goPage('history')">🕓 History</button>
+  <button id="c4" onclick="goPage('reports')">📊 Reports</button>
+  <button id="b6" onclick="goPage('overdue')">⚠️ Overdue</button>
+  <button id="b5" onclick="goPage('settings')">⚙️ Settings</button>
+</div>
 
 <div id="dash" class="card">
   <h2 id="dashTitle" style="text-align:center;color:#0b5c2f;margin:0">💰 CASHMERE MONEY LENDING</h2>
-  <p style="text-align:center;font-size:12px;font-weight:bold">Savvy-soft Technologies - Tel: 0770960837</p>
-  <p style="text-align:center;font-size:11px">Desktop Enterprise Edition • SQLite + Auto Backup</p>
+  <p style="text-align:center;font-size:11px;color:#555">Enterprise Edition • SQLite + Auto Backup</p>
   <div class="kpi">
     <div><small>👥 CLIENTS</small><br><b id="statC">0</b></div>
     <div><small>💰 ACTIVE LOANS</small><br><b id="statA">0</b></div>
@@ -101,7 +111,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid 
   </div>
   <div class="profitBox"><h3 style="margin:0;color:#0b5c2f">📊 Profit Summary Details</h3><div id="profitDetails" style="font-size:13px;line-height:1.8"></div></div>
   <div id="dashList"></div><hr>
-  <button class="btn btn-blue" onclick="exportFullSmall()">📊 EXPORT FULL REPORT - DIRECT TO EXCEL</button>
+  <button class="btn btn-blue" onclick="exportFullSmall()">📊 EXPORT FULL REPORT - EXCEL</button>
   <button class="btn btn-orange" onclick="exportPaysSmall()">💳 EXPORT PAYMENTS WITH NAMES</button>
   <button class="btn btn-purple" onclick="goPage('overdue')">⚠️ CHECK OVERDUE + WHATSAPP</button>
 </div>
@@ -121,8 +131,8 @@ table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid 
   <p style="font-size:12px"><b>📥 Import Excel / CSV — Choose What To Import</b></p>
   <select id="importTypeClients"><option value="clients">👥 Clients</option><option value="loans">💰 Loans</option><option value="payments">💳 Payments</option><option value="history">🕓 History</option><option value="cashbook">📒 Cashbook (as Payments)</option></select>
   <input type="file" id="importClientsFile" accept=".csv,.txt">
-  <button class="btn btn-blue" onclick="importExcelSmart('importClientsFile','importTypeClients')">📥 IMPORT EXCEL - ASKED TYPE ABOVE</button>
-  <button class="btn btn-orange" onclick="downloadClientTemplate()">📄 DOWNLOAD TEMPLATE FOR EXCEL</button>
+  <button class="btn btn-blue" onclick="importExcelSmart('importClientsFile','importTypeClients')">📥 IMPORT EXCEL</button>
+  <button class="btn btn-orange" onclick="downloadClientTemplate()">📄 DOWNLOAD TEMPLATE</button>
   <div id="clientList" style="margin-top:10px;background:#f9f9f9;padding:10px;border:2px dashed green">No clients yet</div>
 </div>
 
@@ -131,8 +141,8 @@ table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid 
   <div class="searchBox"><label>🔍 Search Loans</label><input id="loanSearch" placeholder="Search by name, phone, balance, NIN..." oninput="renderLoans()"></div>
   <label>👥 Select Client *</label><select id="fClientSelect" onchange="showClientScoreForLoan()"><option>--Choose Client--</option></select>
   <div id="loanScoreBox" style="display:none;background:#fffde7;padding:10px;border-radius:8px;border:1px solid #ffcc33;margin:6px 0"></div>
-  <label>💰 Amount *</label><input id="fAmount" type="number" placeholder="100000" oninput="var a=Number(this.value)||0;var pr=Number(document.getElementById('fInterest').value)||0;var tot=a+(a*pr/100);document.getElementById('totalPay').innerText=fmt(tot);document.getElementById('totalOnTime').innerText=fmt(tot);">
-  <label>📈 Interest %</label><input id="fInterest" type="number" value="10" oninput="var a=Number(document.getElementById('fAmount').value)||0;var pr=Number(this.value)||0;var tot=a+(a*pr/100);document.getElementById('totalPay').innerText=fmt(tot);document.getElementById('totalOnTime').innerText=fmt(tot);">
+  <label>💰 Amount *</label><input id="fAmount" type="number" placeholder="100000" oninput="calcLoanPreview()">
+  <label>📈 Interest %</label><input id="fInterest" type="number" value="10" oninput="calcLoanPreview()">
   <label>📅 Days</label><input id="fDays" type="number" value="30">
   <div class="calcBox">✅ ON TIME: <b id="totalOnTime">0</b> | 💰 Total: <b id="totalPay">0</b></div>
   <button class="btn btn-blue" onclick="giveLoan()">💰 GIVE LOAN + PRINT RECEIPT</button>
@@ -152,7 +162,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid 
 </div>
 
 <div id="payments" class="card" style="display:none">
-  <h3>💰 Payments — All Clients</h3>
+  <h3>💵 Payments — All Clients</h3>
   <div class="searchBox"><label>🔍 Search Payments</label><input id="paySearch" placeholder="Search name, phone, method, receipt..." oninput="renderPayments()"><div class="filterRow"><input id="payFrom" type="date" onchange="renderPayments()"><input id="payTo" type="date" onchange="renderPayments()"></div><select id="payMethodFilter" onchange="renderPayments()"><option value="">All Methods</option><option value="Cash">💵 Cash</option><option value="Mobile Money">📱 Mobile Money</option><option value="Bank">🏦 Bank</option></select></div>
   <div id="payTotal" style="font-weight:bold"></div>
   <div id="paymentsList"></div>
@@ -161,7 +171,7 @@ table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid 
 </div>
 <div id="cashbook" class="card" style="display:none">
   <h3>📒 Cashbook — Correct Cash Balance</h3>
-  <p style="font-size:12px">IN = Payments received. OUT = Loans given on loan date. Balance = Collected - Given.</p>
+  <p style="font-size:12px">IN = Payments received. OUT = Loans given. Balance = Collected - Given.</p>
   <div class="searchBox"><label>🔍 Search Cashbook</label><input id="cbSearch" placeholder="Search name, method, type..." oninput="renderCashbook()"><div class="filterRow"><input id="cbFrom" type="date" onchange="renderCashbook()"><input id="cbTo" type="date" onchange="renderCashbook()"></div><select id="cbMethodFilter" onchange="renderCashbook()"><option value="">All Methods</option><option value="Cash">💵 Cash</option><option value="Mobile Money">📱 Mobile Money</option><option value="Bank">🏦 Bank</option></select></div>
   <div id="cbTotals" style="font-weight:bold"></div>
   <div id="cashbookList"></div>
@@ -204,10 +214,10 @@ table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid 
   <label>🔒 New Password</label><input id="sPass" placeholder="Leave empty to keep old" type="text">
   <p><b>Current Password:</b> <span id="curPass">1234</span></p>
   <button class="btn btn-green" onclick="saveSettings()">💾 SAVE SETTINGS</button><hr>
-  <h3>📥 Import Excel — Choose What To Import</h3>
+  <h3>📥 Import Excel / Backup</h3>
   <select id="importTypeMain"><option value="clients">👥 Clients</option><option value="loans">💰 Loans</option><option value="payments">💳 Payments</option><option value="history">🕓 History</option><option value="cashbook">📒 Cashbook</option><option value="full">📦 Full Backup (JSON)</option></select>
   <input type="file" id="importFileMain" accept=".csv,.txt,.json">
-  <button class="btn btn-blue" onclick="importExcelSmart('importFileMain','importTypeMain')">📥 IMPORT EXCEL - SELECTED TYPE</button>
+  <button class="btn btn-blue" onclick="importExcelSmart('importFileMain','importTypeMain')">📥 IMPORT FILE</button>
   <button class="btn btn-orange" onclick="downloadClientTemplate()">📄 DOWNLOAD TEMPLATE</button><hr>
   <button class="btn btn-blue" onclick="exportFullSmall()">📊 BACKUP - EXPORT ALL</button>
   <button class="btn btn-purple" onclick="backupData()">💾 BACKUP FILE (DOWNLOAD)</button>
@@ -215,12 +225,6 @@ table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid 
   <button class="btn btn-red" onclick="if(confirm('Delete all?')){localStorage.clear();location.reload();}">🗑️ DELETE ALL DATA</button>
 </div>
 <script>
-window.onerror = function(msg, url, line) {
-  alert('JS Error on line ' + line + ': ' + msg);
-};
-</script>
-  
-  <script>
 var clients=[], loans=[], repays=[], historyLog=[];
 var curLoan=null, curClient=null, curLoanIndex=-1;
 var licInfo={status:'trial', days_left:14, machine_id:'LOADING...'};
@@ -284,7 +288,7 @@ function doLogin(){
   if(p===(SET.pass||'1234')){
     document.getElementById('loginScreen').style.display='none';
     goPage('dash');
-    try{ refreshAll(); }catch(e){ console.error(e); }
+    refreshAll();
   } else {
     alert('Wrong Password! Default is 1234.');
   }
@@ -304,7 +308,7 @@ function goPage(p){
   }
   window.scrollTo(0,0);
 }
-    function saveAll(){
+  function saveAll(){
   var state={clients:clients,loans:loans,repays:repays,history:historyLog,settings:SET};
   try{
     localStorage.setItem('sc3_c',JSON.stringify(clients));
@@ -386,18 +390,14 @@ function saveSettings(){
   var np=document.getElementById('sPass').value.trim();
   if(np) SET.pass=np;
   saveAll(); refreshAll(); alert('Settings saved!');
-    }
-    function addClient(){
+                       }
+  function addClient(){
   var n=document.getElementById('fName').value.trim(), p=document.getElementById('fPhone').value.trim();
   if(!n){ alert('Enter Name'); return; }
   if(!isValidUGPhone(p)){ alert('Phone must be 07XXXXXXXX'); return; }
   var gP=document.getElementById('fGPhone').value.trim();
   if(gP && !isValidUGPhone(gP)){ alert('Guarantor phone must be 07XXXXXXXX'); return; }
-  clients.push({
-    id:Date.now(), name:n, phone:p, location:document.getElementById('fLocation').value.trim(),
-    nin:document.getElementById('fNIN').value.trim(), gName:document.getElementById('fGName').value.trim(),
-    gPhone:gP, gNin:document.getElementById('fGNIN').value.trim(), collateral:document.getElementById('fCollateral').value.trim()
-  });
+  clients.push({id:Date.now(),name:n,phone:p,location:document.getElementById('fLocation').value.trim(),nin:document.getElementById('fNIN').value.trim(),gName:document.getElementById('fGName').value.trim(),gPhone:gP,gNin:document.getElementById('fGNIN').value.trim(),collateral:document.getElementById('fCollateral').value.trim()});
   addHistory('👥 CLIENT',n,'Client added',0); saveAll(); refreshAll();
   ['fName','fPhone','fLocation','fNIN','fGName','fGPhone','fGNIN','fCollateral'].forEach(function(id){ document.getElementById(id).value=''; });
   alert('SAVED! '+n);
@@ -412,198 +412,150 @@ function fixLoanStatus(){
   if(changed) saveAll();
 }
 
+function calcLoanPreview(){
+  var a=Number(document.getElementById('fAmount')?.value)||0;
+  var pr=Number(document.getElementById('fInterest')?.value)||0;
+  var tot=a+(a*pr/100);
+  if(document.getElementById('totalPay')) document.getElementById('totalPay').innerText=fmt(tot);
+  if(document.getElementById('totalOnTime')) document.getElementById('totalOnTime').innerText=fmt(tot);
+}
+
 function selectRepayLoan(val){
   var idx=Number(val);
   if(isNaN(idx)){ curLoan=null; curClient=null; curLoanIndex=-1; document.getElementById('loanInfo').style.display='none'; return; }
   curLoan=loans[idx]; curLoanIndex=idx; curClient=getClient(curLoan.clientId);
-  var info=document.getElementById('loanInfo');
-  info.style.display='block';
+  var info=document.getElementById('loanInfo'); info.style.display='block';
   info.innerHTML='<b>'+curClient.name+'</b><br>'+curClient.phone+' | Bal: '+fmt(curLoan.balance)+'<br>Score: '+scoreBadge(curClient.id);
   updateRepayCalc();
 }
 
 function updateRepayCalc(){
   if(!curLoan) return;
-  var total=Number(curLoan.total||0), balBefore=Number(curLoan.balance||0);
-  var alreadyPaid=Math.max(0,total-balBefore), paying=Number(document.getElementById('fPay').value||0);
+  var total=Number(curLoan.total||0), balBefore=Number(curLoan.balance||0), alreadyPaid=Math.max(0,total-balBefore), paying=Number(document.getElementById('fPay').value||0);
   if(paying>balBefore){ paying=balBefore; document.getElementById('fPay').value=paying; }
   var after=Math.max(0,balBefore-paying), el=document.getElementById('repayCalc');
-  if(el) el.innerHTML='📊 Total: <b>UGX '+fmt(total)+'</b> | Paid: <b>UGX '+fmt(alreadyPaid)+'</b><br>⚠️ Remaining Before: <b>UGX '+fmt(balBefore)+'</b><br>➡️ After: <b style="color:'+(after==0?'green':'red')+'">UGX '+fmt(after)+(after==0?' - FULLY PAID! 🎉':'')+'</b>';
+  if(el) el.innerHTML='📊 Total: <b>UGX '+fmt(total)+'</b> | Paid: <b>UGX '+fmt(alreadyPaid)+'</b><br>⚠️ Remaining: <b>UGX '+fmt(balBefore)+'</b> ➡️ After: <b style="color:'+(after==0?'green':'red')+'">UGX '+fmt(after)+'</b>';
 }
 
 function showClientScoreForLoan(){
   var cid=document.getElementById('fClientSelect').value, box=document.getElementById('loanScoreBox');
   if(!cid || cid=='--Choose Client--'){ box.style.display='none'; return; }
   var cl=getClient(Number(cid)), s=getCashmereScore(Number(cid));
-  box.style.display='block';
-  box.innerHTML='<b>⭐ Score for '+cl.name+':</b> '+scoreBadge(Number(cid))+'<br><small>'+s.advice+'</small>';
+  box.style.display='block'; box.innerHTML='<b>⭐ Score for '+cl.name+':</b> '+scoreBadge(Number(cid))+'<br><small>'+s.advice+'</small>';
 }
 
 function giveLoan(){
-  var cid=document.getElementById('fClientSelect').value, amt=Number(document.getElementById('fAmount').value);
-  var per=Number(document.getElementById('fInterest').value)||10, days=Number(document.getElementById('fDays').value)||30;
+  var cid=document.getElementById('fClientSelect').value, amt=Number(document.getElementById('fAmount').value), per=Number(document.getElementById('fInterest').value)||10, days=Number(document.getElementById('fDays').value)||30;
   if(!cid || cid=='--Choose Client--'){ alert('Select client'); return; }
   if(!amt){ alert('Enter amount'); return; }
   var total=amt+(amt*per/100), due=new Date(); due.setDate(due.getDate()+days);
   loans.push({id:Date.now(),clientId:Number(cid),amount:amt,total:total,balance:total,status:'Active',dueDate:due.toISOString(),createdAt:new Date().toISOString()});
-  var cl=getClient(Number(cid));
-  addHistory('💰 LOAN GIVEN',cl.name,'Loan '+fmt(amt)+' Total '+fmt(total),amt); saveAll();
-  document.getElementById('receiptContent').innerHTML='<div style="text-align:center"><h2>CASHMERE</h2><p>Loan Receipt</p></div><p>Client: <b>'+cl.name+'</b><br>Amount: <b>UGX '+fmt(amt)+'</b><br>Total Due: <b>UGX '+fmt(total)+'</b><br>Due Date: '+due.toLocaleDateString()+'</p>';
-  document.getElementById('receiptScreen').style.display='block';
-  refreshAll(); document.getElementById('fAmount').value='';
+  var cl=getClient(Number(cid)); addHistory('💰 LOAN GIVEN',cl.name,'Loan '+fmt(amt),amt); saveAll();
+  document.getElementById('receiptContent').innerHTML='<div style="text-align:center"><h2>CASHMERE</h2><p>Loan Receipt</p></div><p>Client: <b>'+cl.name+'</b><br>Amount: <b>UGX '+fmt(amt)+'</b><br>Total Due: <b>UGX '+fmt(total)+'</b></p>';
+  document.getElementById('receiptScreen').style.display='block'; refreshAll(); document.getElementById('fAmount').value='';
 }
 
 function recordPayment(){
   if(curLoanIndex<0 || !curLoan){ alert('Select loan first'); return; }
-  var amt=Number(document.getElementById('fPay').value);
-  if(!amt){ alert('Enter amount'); return; }
-  var method=document.getElementById('fMethod').value||'Cash';
+  var amt=Number(document.getElementById('fPay').value); if(!amt){ alert('Enter amount'); return; }
   if(amt>curLoan.balance) amt=curLoan.balance;
   curLoan.balance-=amt; if(curLoan.balance<=0){ curLoan.balance=0; curLoan.status='Paid'; }
   var receiptNo='PAY-'+String(repays.length+1).padStart(3,'0');
-  repays.push({clientName:curClient.name,clientPhone:curClient.phone,clientId:curLoan.clientId,amount:amt,date:new Date().toLocaleString(),remaining:curLoan.balance,method:methodShort(method),receiptNo:receiptNo});
-  addHistory('💳 PAYMENT',curClient.name,'Paid '+fmt(amt)+' ('+receiptNo+')',amt); saveAll();
+  repays.push({clientName:curClient.name,clientPhone:curClient.phone,clientId:curLoan.clientId,amount:amt,date:new Date().toLocaleString(),remaining:curLoan.balance,method:methodShort(document.getElementById('fMethod').value),receiptNo:receiptNo});
+  addHistory('💳 PAYMENT',curClient.name,'Paid '+fmt(amt),amt); saveAll();
   document.getElementById('receiptContent').innerHTML='<div style="text-align:center"><h2>CASHMERE</h2><p>Receipt '+receiptNo+'</p></div><p>Client: <b>'+curClient.name+'</b><br>Paid: <b>UGX '+fmt(amt)+'</b><br>Remaining: <b>UGX '+fmt(curLoan.balance)+'</b></p>';
-  document.getElementById('receiptScreen').style.display='block';
-  refreshAll(); document.getElementById('fPay').value=''; curLoan=null; curLoanIndex=-1;
-                  }
-    function renderProfitDetails(){
+  document.getElementById('receiptScreen').style.display='block'; refreshAll(); document.getElementById('fPay').value=''; curLoan=null; curLoanIndex=-1;
+                                                                    }
+  function renderProfitDetails(){
   var given=0,coll=0,out=0,interestExp=0,cash=0,momo=0,bank=0;
   for(var i=0;i<loans.length;i++){ given+=Number(loans[i].amount||0); out+=Number(loans[i].balance||0); interestExp+=(Number(loans[i].total||0)-Number(loans[i].amount||0)); }
   for(var i=0;i<repays.length;i++){ coll+=Number(repays[i].amount||0); var m=methodShort(repays[i].method); if(m=='Mobile Money')momo+=Number(repays[i].amount||0); else if(m=='Bank')bank+=Number(repays[i].amount||0); else cash+=Number(repays[i].amount||0); }
-  var html='💰 Total Given: <b>UGX '+fmt(given)+'</b><br>💵 Collected: <b>UGX '+fmt(coll)+'</b> | ⚠️ Outstanding: <b>UGX '+fmt(out)+'</b><br>💎 Expected Profit: <b style="color:#0b5c2f">UGX '+fmt(interestExp)+'</b><br>💵 Cash: '+fmt(cash)+' | 📱 MoMo: '+fmt(momo)+' | 🏦 Bank: '+fmt(bank);
+  var html='💰 Given: <b>UGX '+fmt(given)+'</b> | 💵 Collected: <b>UGX '+fmt(coll)+'</b><br>⚠️ Outstanding: <b>UGX '+fmt(out)+'</b> | 💎 Profit: <b style="color:#0b5c2f">UGX '+fmt(interestExp)+'</b><br>💵 Cash: '+fmt(cash)+' | 📱 MoMo: '+fmt(momo)+' | 🏦 Bank: '+fmt(bank);
   if(document.getElementById('profitDetails')) document.getElementById('profitDetails').innerHTML=html;
   if(document.getElementById('reportsProfit')) document.getElementById('reportsProfit').innerHTML='<div class="profitBox">'+html+'</div>';
   return {interestExp:interestExp,cash:cash,momo:momo,bank:bank};
 }
-
 function refreshAll(){
-  fixLoanStatus();
-  var given=0,coll=0,out=0,profit=0,ac=0;
-  for(var i=0;i<loans.length;i++){ given+=Number(loans[i].amount||0); out+=Number(loans[i].balance||0); profit+=(Number(loans[i].total||0)-Number(loans[i].amount||0)); if(loans[i].status=='Active')ac++; }
-  for(var i=0;i<repays.length;i++) coll+=Number(repays[i].amount||0);
-  document.getElementById('statC').innerText=clients.length;
-  document.getElementById('statA').innerText=ac;
-  document.getElementById('statGiven').innerText=fmt(given);
-  document.getElementById('statColl').innerText=fmt(coll);
-  document.getElementById('statOut').innerText=fmt(out);
-  document.getElementById('statProfit').innerText=fmt(profit);
+  fixLoanStatus(); var given=0,coll=0,out=0,profit=0,ac=0;
+  loans.forEach(function(l){ given+=Number(l.amount||0); out+=Number(l.balance||0); profit+=(Number(l.total||0)-Number(l.amount||0)); if(l.status=='Active')ac++; });
+  repays.forEach(function(r){ coll+=Number(r.amount||0); });
+  document.getElementById('statC').innerText=clients.length; document.getElementById('statA').innerText=ac;
+  document.getElementById('statGiven').innerText=fmt(given); document.getElementById('statColl').innerText=fmt(coll);
+  document.getElementById('statOut').innerText=fmt(out); document.getElementById('statProfit').innerText=fmt(profit);
   renderProfitDetails(); renderClients(); renderLoans(); renderRepays(); renderOverdue(); renderLoanSelects(); renderPayments(); renderCashbook(); renderHistory(); renderReports(); applyBranding();
 }
-
 function renderClients(filter){
-  filter=(filter||'').toLowerCase();
-  var html='<table><tr><th>Name</th><th>Phone/NIN</th><th>Guarantor</th><th>Collateral</th><th>Score</th><th>WA</th><th>Del</th></tr>', cnt=0;
-  for(var i=0;i<clients.length;i++){
-    var c=clients[i], hay=(c.name+' '+c.phone+' '+(c.nin||'')+' '+(c.gName||'')+' '+(c.collateral||'')).toLowerCase();
-    if(filter && hay.indexOf(filter)==-1) continue;
-    cnt++;
-    html+='<tr><td><b>'+c.name+'</b><br><small>'+(c.location||'')+'</small></td><td>'+c.phone+'<br><small>'+(c.nin||'-')+'</small></td><td>'+(c.gName||'-')+'<br>'+(c.gPhone||'')+'</td><td>'+(c.collateral||'-')+'</td><td>'+scoreBadge(c.id)+'</td><td><button class="waBtn" onclick="sendWhatsApp('+c.id+')">WA</button></td><td><button class="smallBtn" style="background:#c62828" onclick="deleteClient('+c.id+')">X</button></td></tr>';
-  }
-  html+='</table>';
-  if(cnt==0) html='<p>No clients found</p>';
-  document.getElementById('clientList').innerHTML=html;
-  document.getElementById('dashList').innerHTML=html;
+  filter=(filter||'').toLowerCase(); var html='<table><tr><th>Name</th><th>Phone</th><th>Guarantor</th><th>Score</th><th>WA</th><th>Del</th></tr>', cnt=0;
+  clients.forEach(function(c){ if(filter && (c.name+c.phone+(c.nin||'')+(c.gName||'')).toLowerCase().indexOf(filter)==-1) return; cnt++; html+='<tr><td><b>'+c.name+'</b></td><td>'+c.phone+'</td><td>'+(c.gName||'-')+'</td><td>'+scoreBadge(c.id)+'</td><td><button class="waBtn" onclick="sendWhatsApp('+c.id+')">WA</button></td><td><button class="smallBtn" style="background:#c62828" onclick="deleteClient('+c.id+')">X</button></td></tr>'; });
+  document.getElementById('clientList').innerHTML = cnt ? html+'</table>' : '<p>No clients found</p>';
+  document.getElementById('dashList').innerHTML = cnt ? html+'</table>' : '<p>No clients found</p>';
 }
 function deleteClient(id){ if(confirm('Delete client?')){ clients=clients.filter(function(c){return c.id!=id;}); saveAll(); refreshAll(); } }
-
 function renderLoans(){
-  var f=(document.getElementById('loanSearch')?.value||'').toLowerCase();
-  var html='<table><tr><th>Name</th><th>Score</th><th>Bal</th><th>Due</th><th>Status</th><th>WA</th><th>Del</th></tr>';
-  for(var i=0;i<loans.length;i++){
-    var c=getClient(loans[i].clientId);
-    if(f && (c.name+' '+c.phone+' '+loans[i].balance).toLowerCase().indexOf(f)==-1) continue;
-    html+='<tr><td>'+c.name+'</td><td>'+scoreBadge(c.id)+'</td><td><b>'+fmt(loans[i].balance)+'</b></td><td>'+new Date(loans[i].dueDate).toLocaleDateString()+'</td><td>'+loans[i].status+'</td><td><button class="waBtn" onclick="sendWhatsAppLoan('+i+')">WA</button></td><td><button class="smallBtn" style="background:#c62828" onclick="deleteLoan('+i+')">X</button></td></tr>';
-  }
+  var f=(document.getElementById('loanSearch')?.value||'').toLowerCase(), html='<table><tr><th>Name</th><th>Score</th><th>Bal</th><th>Due</th><th>Status</th><th>Del</th></tr>';
+  loans.forEach(function(l,i){ var c=getClient(l.clientId); if(f && (c.name+c.phone+l.balance).toLowerCase().indexOf(f)==-1) return; html+='<tr><td>'+c.name+'</td><td>'+scoreBadge(c.id)+'</td><td><b>'+fmt(l.balance)+'</b></td><td>'+new Date(l.dueDate).toLocaleDateString()+'</td><td>'+l.status+'</td><td><button class="smallBtn" style="background:#c62828" onclick="deleteLoan('+i+')">X</button></td></tr>'; });
   document.getElementById('loanList').innerHTML=html+'</table>';
 }
 function deleteLoan(idx){ if(confirm('Delete loan?')){ loans.splice(idx,1); saveAll(); refreshAll(); } }
-
 function renderRepays(){
-  if(repays.length==0){ document.getElementById('repayList').innerHTML='No payments yet'; return; }
-  var html='<table><tr><th>Client</th><th>Date</th><th>Method</th><th>Amount</th><th>Bal</th></tr>';
-  for(var i=0;i<repays.length;i++) html+='<tr><td><b>'+repays[i].clientName+'</b></td><td>'+repays[i].date+'</td><td>'+methodIcon(repays[i].method)+'</td><td>'+fmt(repays[i].amount)+'</td><td><b>'+fmt(repays[i].remaining)+'</b></td></tr>';
-  document.getElementById('repayList').innerHTML=html+'</table>';
+  if(!repays.length){ document.getElementById('repayList').innerHTML='No payments yet'; return; }
+  document.getElementById('repayList').innerHTML='<table><tr><th>Client</th><th>Date</th><th>Amount</th><th>Bal</th></tr>'+repays.map(function(r){return '<tr><td>'+r.clientName+'</td><td>'+r.date+'</td><td>'+fmt(r.amount)+'</td><td>'+fmt(r.remaining)+'</td></tr>';}).join('')+'</table>';
 }
-
-    function renderOverdue(){
+function renderOverdue(){
   var now=new Date(), html='';
-  for(var i=0;i<loans.length;i++){
-    if(loans[i].status!='Active') continue;
-    var due=new Date(loans[i].dueDate);
-    if(due<now){
-      var c=getClient(loans[i].clientId);
-      html+='<div style="background:#ffecec;padding:10px;border-radius:8px;margin:6px 0"><b>'+c.name+'</b> ('+c.phone+') - Bal: <b>UGX '+fmt(loans[i].balance)+'</b> • Due: '+due.toLocaleDateString()+'<br><button class="waBtn" style="margin-top:6px" onclick="sendWhatsAppLoan('+i+')">💚 WHATSAPP REMIND</button></div>';
-    }
-  }
+  loans.forEach(function(l,i){ if(l.status=='Active' && new Date(l.dueDate)<now){ var c=getClient(l.clientId); html+='<div style="background:#ffecec;padding:10px;border-radius:8px;margin:6px 0"><b>'+c.name+'</b> ('+c.phone+') - Bal: <b>UGX '+fmt(l.balance)+'</b> <button class="waBtn" onclick="sendWhatsAppLoan('+i+')">💚 WA</button></div>'; } });
   document.getElementById('overdueBox').innerHTML = html || '<p style="color:green"><b>No overdue! 🎉</b></p>';
 }
-
 function renderLoanSelects(){
   var sel=document.getElementById('fClientSelect'); sel.innerHTML='<option>--Choose Client--</option>';
   clients.forEach(function(c){ var op=document.createElement('option'); op.value=c.id; op.text=c.name+' - '+c.phone; sel.appendChild(op); });
   var sel2=document.getElementById('fLoanSelect'); sel2.innerHTML='<option>--Choose Loan--</option>';
-  var rf=(document.getElementById('repaySearch')?.value||'').toLowerCase();
-  loans.forEach(function(l,i){ if(l.status=='Active'){ var c=getClient(l.clientId); if(rf && (c.name+c.phone).toLowerCase().indexOf(rf)==-1) return; var op=document.createElement('option'); op.value=i; op.text=c.name+' Bal '+fmt(l.balance); sel2.appendChild(op); } });
+  loans.forEach(function(l,i){ if(l.status=='Active'){ var c=getClient(l.clientId); var op=document.createElement('option'); op.value=i; op.text=c.name+' Bal '+fmt(l.balance); sel2.appendChild(op); } });
+      }
+  function renderPayments(){
+  var tot=0, html='<table><tr><th>Receipt</th><th>Client</th><th>Date</th><th>Amount</th><th>Bal</th></tr>';
+  repays.forEach(function(r){ tot+=Number(r.amount||0); html+='<tr><td>'+(r.receiptNo||'')+'</td><td>'+r.clientName+'</td><td>'+r.date+'</td><td>'+fmt(r.amount)+'</td><td>'+fmt(r.remaining)+'</td></tr>'; });
+  document.getElementById('paymentsList').innerHTML = repays.length ? html+'</table>' : '<p>No payments found</p>';
+  document.getElementById('payTotal').innerText='Total: UGX '+fmt(tot);
 }
-
-function inDateRange(dStr,from,to){ if(!from&&!to)return true; var d=new Date(dStr); if(isNaN(d))return true; if(from&&d<new Date(from))return false; if(to&&d>new Date(to+'T23:59:59'))return false; return true; }
-
-function renderPayments(){
-  var q=(document.getElementById('paySearch')?.value||'').toLowerCase(), from=document.getElementById('payFrom')?.value, to=document.getElementById('payTo')?.value, mf=document.getElementById('payMethodFilter')?.value||'';
-  var html='<table><tr><th>Receipt</th><th>Client</th><th>Date</th><th>Method</th><th>Amount</th><th>Bal</th></tr>', tot=0, cnt=0;
-  repays.forEach(function(r){ if(mf&&methodShort(r.method)!=mf)return; if(!inDateRange(r.date,from,to))return; if(q&&(r.clientName+r.clientPhone+(r.receiptNo||'')).toLowerCase().indexOf(q)==-1)return; tot+=Number(r.amount||0); cnt++; html+='<tr><td>'+(r.receiptNo||'')+'</td><td><b>'+r.clientName+'</b></td><td>'+r.date+'</td><td>'+methodIcon(r.method)+'</td><td>'+fmt(r.amount)+'</td><td>'+fmt(r.remaining)+'</td></tr>'; });
-  document.getElementById('paymentsList').innerHTML = cnt ? html+'</table>' : '<p>No payments found</p>';
-  document.getElementById('payTotal').innerText='Showing '+cnt+' payments | Total: UGX '+fmt(tot);
-}
-
 function getCashbookRows(){
   var rows=[];
-  loans.forEach(function(l){ var c=getClient(l.clientId); rows.push({date:l.createdAt||l.dueDate,client:c.name,type:'OUT - Loan',method:'Cash',amount:-Number(l.amount||0)}); });
-  repays.forEach(function(r){ rows.push({date:r.date,client:r.clientName,type:'IN - Payment',method:r.method||'Cash',amount:Number(r.amount||0)}); });
+  loans.forEach(function(l){ var c=getClient(l.clientId); rows.push({date:l.createdAt||l.dueDate,client:c.name,type:'OUT - Loan',amount:-Number(l.amount||0)}); });
+  repays.forEach(function(r){ rows.push({date:r.date,client:r.clientName,type:'IN - Payment',amount:Number(r.amount||0)}); });
   return rows.sort(function(a,b){ return new Date(a.date)-new Date(b.date); });
 }
-
 function renderCashbook(){
-  var rows=getCashbookRows(), bal=0, inT=0, outT=0, html='<table><tr><th>Date</th><th>Client</th><th>Type</th><th>Amount</th><th>Balance</th></tr>';
+  var rows=getCashbookRows(), bal=0, inT=0, outT=0, html='<table><tr><th>Date</th><th>Client</th><th>Type</th><th>Amount</th><th>Bal</th></tr>';
   rows.forEach(function(r){ bal+=r.amount; if(r.amount>0)inT+=r.amount; else outT+=Math.abs(r.amount); html+='<tr><td>'+new Date(r.date).toLocaleDateString()+'</td><td>'+r.client+'</td><td>'+r.type+'</td><td>'+fmt(r.amount)+'</td><td><b>'+fmt(bal)+'</b></td></tr>'; });
   document.getElementById('cashbookList').innerHTML = rows.length ? html+'</table>' : '<p>No cashbook entries</p>';
   document.getElementById('cbTotals').innerText='IN: UGX '+fmt(inT)+' | OUT: UGX '+fmt(outT)+' | Balance: UGX '+fmt(bal);
 }
-
 function renderHistory(){
-  var html='<table><tr><th>Date</th><th>Type</th><th>Client</th><th>Detail</th><th>Amount</th></tr>';
-  for(var i=historyLog.length-1;i>=0;i--){ var h=historyLog[i]; html+='<tr><td>'+h.date+'</td><td>'+h.type+'</td><td>'+h.client+'</td><td>'+h.detail+'</td><td>'+fmt(h.amount)+'</td></tr>'; }
-  document.getElementById('historyList').innerHTML = historyLog.length ? html+'</table>' : '<p>No history yet.</p>';
+  document.getElementById('historyList').innerHTML = historyLog.length ? '<table><tr><th>Date</th><th>Type</th><th>Client</th><th>Detail</th></tr>'+historyLog.slice().reverse().map(function(h){return '<tr><td>'+h.date+'</td><td>'+h.type+'</td><td>'+h.client+'</td><td>'+h.detail+'</td></tr>';}).join('')+'</table>' : '<p>No history yet.</p>';
 }
-
 function renderReports(){
   var given=0,coll=0,out=0,profit=0;
   loans.forEach(function(l){ given+=Number(l.amount||0); out+=Number(l.balance||0); profit+=(Number(l.total||0)-Number(l.amount||0)); });
   repays.forEach(function(r){ coll+=Number(r.amount||0); });
   document.getElementById('reportsContent').innerHTML='<div class="kpi"><div><small>GIVEN</small><br><b>UGX '+fmt(given)+'</b></div><div><small>COLLECTED</small><br><b>UGX '+fmt(coll)+'</b></div><div><small>OUTSTANDING</small><br><b>UGX '+fmt(out)+'</b></div><div><small>PROFIT</small><br><b>UGX '+fmt(profit)+'</b></div></div>';
 }
-    function cleanCSV(v){ v=String(v==null?'':v); return (v.indexOf(',')>-1||v.indexOf('"')>-1)?'"'+v.replace(/"/g,'""')+'"':v; }
+function cleanCSV(v){ v=String(v==null?'':v); return (v.indexOf(',')>-1||v.indexOf('"')>-1)?'"'+v.replace(/"/g,'""')+'"':v; }
 async function downloadCSV(csv,fname){
   if(hasPyApi()){ var r=await window.pywebview.api.save_file(fname,csv); if(r&&r.ok){ document.getElementById('exportText').value=csv; document.getElementById('exportFileName').innerText=r.path; document.getElementById('exportScreen').style.display='block'; } return; }
   var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob(["\uFEFF"+csv],{type:'text/csv'})); a.download=fname; a.click();
 }
 function downloadClientTemplate(){ downloadCSV('Name,Phone,Place,NIN,GuarantorName,GuarantorPhone,GuarantorNIN,Collateral\nJames Kasule,0701234567,Bwaise,CM123456789,John Kato,0709876543,CM987654321,TV\n','Cashmere_Client_Template.csv'); }
-function exportFullSmall(){ var csv='Name,Phone,Given,Due,Balance,Status\n'+loans.map(function(l){var c=getClient(l.clientId);return cleanCSV(c.name)+','+cleanCSV(c.phone)+','+l.amount+','+l.total+','+l.balance+','+l.status;}).join('\n'); downloadCSV(csv,'Cashmere_FULL.csv'); }
-function exportPaysSmall(){ var csv='Receipt,Client,Phone,Date,Method,Amount,Remaining\n'+repays.map(function(r){return cleanCSV(r.receiptNo||'')+','+cleanCSV(r.clientName)+','+cleanCSV(r.clientPhone)+','+cleanCSV(r.date)+','+cleanCSV(r.method)+','+r.amount+','+r.remaining;}).join('\n'); downloadCSV(csv,'Cashmere_Payments.csv'); }
-function exportCashbook(){ var csv='Date,Client,Type,Amount\n'+getCashbookRows().map(function(r){return cleanCSV(r.date)+','+cleanCSV(r.client)+','+cleanCSV(r.type)+','+r.amount;}).join('\n'); downloadCSV(csv,'Cashmere_Cashbook.csv'); }
-function exportHistory(){ var csv='Date,Type,Client,Detail,Amount\n'+historyLog.map(function(h){return cleanCSV(h.date)+','+cleanCSV(h.type)+','+cleanCSV(h.client)+','+cleanCSV(h.detail)+','+h.amount;}).join('\n'); downloadCSV(csv,'Cashmere_History.csv'); }
-function exportReports(){ renderProfitDetails(); exportFullSmall(); }
-function importExcelSmart(fId,tId){ var inp=document.getElementById(fId); if(!inp||!inp.files[0]){alert('Choose file first');return;} var r=new FileReader(); r.onload=function(e){ try{ var d=JSON.parse(e.target.result); clients=d.clients||clients; loans=d.loans||loans; repays=d.repays||repays; historyLog=d.history||historyLog; if(d.settings)SET=d.settings; saveAll(); refreshAll(); alert('Imported!'); }catch(err){ alert('Upload JSON backup or CSV.'); } }; r.readAsText(inp.files[0]); }
+function exportFullSmall(){ downloadCSV('Name,Phone,Given,Due,Balance,Status\n'+loans.map(function(l){var c=getClient(l.clientId);return cleanCSV(c.name)+','+cleanCSV(c.phone)+','+l.amount+','+l.total+','+l.balance+','+l.status;}).join('\n'),'Cashmere_FULL.csv'); }
+function exportPaysSmall(){ downloadCSV('Receipt,Client,Phone,Date,Amount,Remaining\n'+repays.map(function(r){return cleanCSV(r.receiptNo||'')+','+cleanCSV(r.clientName)+','+cleanCSV(r.clientPhone)+','+cleanCSV(r.date)+','+r.amount+','+r.remaining;}).join('\n'),'Cashmere_Payments.csv'); }
+function exportCashbook(){ downloadCSV('Date,Client,Type,Amount\n'+getCashbookRows().map(function(r){return cleanCSV(r.date)+','+cleanCSV(r.client)+','+cleanCSV(r.type)+','+r.amount;}).join('\n'),'Cashmere_Cashbook.csv'); }
+function exportHistory(){ downloadCSV('Date,Type,Client,Detail\n'+historyLog.map(function(h){return cleanCSV(h.date)+','+cleanCSV(h.type)+','+cleanCSV(h.client)+','+cleanCSV(h.detail);}).join('\n'),'Cashmere_History.csv'); }
+function exportReports(){ exportFullSmall(); }
+function importExcelSmart(fId){ var inp=document.getElementById(fId); if(!inp||!inp.files[0]){alert('Choose file first');return;} var r=new FileReader(); r.onload=function(e){ try{ var d=JSON.parse(e.target.result); clients=d.clients||clients; loans=d.loans||loans; repays=d.repays||repays; historyLog=d.history||historyLog; if(d.settings)SET=d.settings; saveAll(); refreshAll(); alert('Imported!'); }catch(err){ alert('Upload JSON backup.'); } }; r.readAsText(inp.files[0]); }
 async function backupData(){ var j=JSON.stringify({clients:clients,loans:loans,repays:repays,history:historyLog,settings:SET},null,2), fn='Cashmere_Backup_'+new Date().toISOString().slice(0,10)+'.json'; if(hasPyApi()){ var r=await window.pywebview.api.save_file(fn,j); if(r&&r.ok)alert('Saved: '+r.path); return; } var a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([j],{type:'application/json'})); a.download=fn; a.click(); }
 function restoreData(inp){ var f=inp.files[0]; if(!f)return; var r=new FileReader(); r.onload=function(){ try{ var d=JSON.parse(r.result); clients=d.clients||clients; loans=d.loans||loans; repays=d.repays||repays; historyLog=d.history||historyLog; if(d.settings)SET=d.settings; saveAll(); refreshAll(); alert('Restored!'); }catch(e){ alert('Invalid backup'); } }; r.readAsText(f); }
-
 async function bootCashmere(){
   document.getElementById('dateTop').innerText=new Date().toDateString();
-  try{
-    var c=localStorage.getItem('sc3_c'),l=localStorage.getItem('sc3_l'),r=localStorage.getItem('sc3_r'),s=localStorage.getItem('cashmere_set'),h=localStorage.getItem('sc3_h');
-    if(c)clients=JSON.parse(c);if(l)loans=JSON.parse(l);if(r)repays=JSON.parse(r);if(s)SET=Object.assign(SET,JSON.parse(s));if(h)historyLog=JSON.parse(h);
-  }catch(e){}
+  try{ var c=localStorage.getItem('sc3_c'),l=localStorage.getItem('sc3_l'),r=localStorage.getItem('sc3_r'),s=localStorage.getItem('cashmere_set'),h=localStorage.getItem('sc3_h'); if(c)clients=JSON.parse(c);if(l)loans=JSON.parse(l);if(r)repays=JSON.parse(r);if(s)SET=Object.assign(SET,JSON.parse(s));if(h)historyLog=JSON.parse(h); }catch(e){}
   if(hasPyApi()){
     var d=await window.pywebview.api.load_data();
     if(d){clients=d.clients||clients;loans=d.loans||loans;repays=d.repays||repays;historyLog=d.history||historyLog;if(d.settings)SET=Object.assign(SET,d.settings);}
@@ -612,11 +564,8 @@ async function bootCashmere(){
     updateLicBadge();
     if(licInfo.status=='licensed'){document.getElementById('licenseScreen').style.display='none';document.getElementById('loginScreen').style.display='flex';}
     else if(licInfo.status=='trial'){document.getElementById('licLockMsg').innerText='Free Trial Active ('+licInfo.days_left+' days left). Send Machine ID to Isaac Savvy (0770960837) for full activation.';document.getElementById('trialBtn').style.display='block';document.getElementById('licenseScreen').style.display='flex';document.getElementById('loginScreen').style.display='none';}
-    else{document.getElementById('licLockMsg').innerText=licInfo.message||'Trial expired! Send your Machine ID to Isaac Savvy (0770960837) to unlock.';document.getElementById('trialBtn').style.display='none';document.getElementById('licenseScreen').style.display='flex';document.getElementById('loginScreen').style.display='none';}
-  }else{
-    licInfo={status:'trial',days_left:14,machine_id:'WEB-PREVIEW'};
-    updateLicBadge();
-  }
+    else{document.getElementById('licLockMsg').innerText=licInfo.message||'Trial expired! Send Machine ID to Isaac Savvy (0770960837).';document.getElementById('trialBtn').style.display='none';document.getElementById('licenseScreen').style.display='flex';document.getElementById('loginScreen').style.display='none';}
+  }else{ licInfo={status:'trial',days_left:14,machine_id:'WEB-PREVIEW'}; updateLicBadge(); }
   refreshAll();
 }
 window.addEventListener('pywebviewready',bootCashmere);
