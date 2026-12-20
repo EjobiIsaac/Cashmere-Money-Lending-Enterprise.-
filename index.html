@@ -59,7 +59,8 @@ table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid 
     <p>Savvy-soft Technologies - Tel: 0770960837</p>
     <p id="licStatusText" style="font-size:11px;color:#0b5c2f;font-weight:bold"></p>
     <input id="loginPass" type="password" placeholder="Enter Password: 1234" value="1234">
-    <button class="btn btn-green" onclick="doLogin()">🔒 UNLOCK ENTERPRISE</button>
+    <button class="btn btn-green" onclick="if((document.getElementById('loginPass').value||'').trim()===(window.SET&&SET.pass||'1234')){document.getElementById('loginScreen').style.display='none';if(typeof refreshAll==='function')refreshAll();}else{alert('Wrong Password! Default: 1234');}">🔒 UNLOCK ENTERPRISE</button>
+    
     <p style="font-size:11px;color:#888">Default: 1234</p>
   </div>
 </div>
