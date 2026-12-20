@@ -15,7 +15,8 @@ body{font-family:Arial,sans-serif;margin:0;background:#eef3ee;padding-bottom:30p
 .topNav{background:#fff;border-bottom:2px solid #0b5c2f;padding:8px 10px;display:flex;gap:6px;overflow-x:auto;position:sticky;top:54px;z-index:490;box-shadow:0 2px 6px rgba(0,0,0,0.08)}
 .topNav button{white-space:nowrap;padding:8px 12px;border:none;border-radius:20px;background:#e8f5e9;color:#062e1a;font-weight:bold;font-size:12px;cursor:pointer}
 .topNav button.active{background:#0b5c2f!important;color:#fff!important}
-.card{background:#fff;margin:12px auto;padding:16px;border-radius:12px;width:95%;max-width:680px;box-shadow:0 2px 8px rgba(0,0,0,0.05)}
+.card{background:#fff;margin:12px auto 12px 12px;padding:16px;border-radius:12px;width:calc(100% - 24px);max-width:780px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+  
 .btn{width:100%;padding:12px;border:none;border-radius:8px;color:#fff;font-weight:bold;margin-top:6px;cursor:pointer}
 .btn-green{background:#0b5c2f}.btn-blue{background:#0a4ea3}.btn-orange{background:#e67e22}.btn-purple{background:#6a1b9a}.btn-red{background:#c62828}
 input,select,textarea{width:100%;padding:10px;margin:4px 0 8px;border:1px solid #bbb;border-radius:6px}
@@ -75,17 +76,18 @@ table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid 
   <button class="btn" style="background:#666" onclick="document.getElementById('exportScreen').style.display='none'">⬅️ CLOSE</button>
 </div>
 
-<div class="topBar">
+<div class="topBar" style="background:#062e1a;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;gap:10px">
   <div>
-    <b id="topCompany" style="color:#60a5fa;font-size:16px">CASHMERE MONEY LENDING</b>
-    <div id="topPhone" style="font-size:11px;color:#d1fae5">Savvy-soft Technologies - Tel: 0770960837</div>
+    <div style="font-size:20px;font-weight:900;color:#ffffff;letter-spacing:0.4px;line-height:1.15">🏦 <span id="topCompany">CASHMERE MONEY LENDING ENTERPRISE</span></div>
+    <div id="topPhone" style="display:inline-block;margin-top:4px;background:#1e3a8a;color:#93c5fd;font-weight:800;font-size:11px;padding:3px 9px;border-radius:12px">Savvy-soft Technologies • Tel: 0770960837</div>
   </div>
-  <div style="text-align:right">
+  <div style="text-align:right;white-space:nowrap">
+    <div id="liveClock" style="font-size:14px;font-weight:900;color:#ffffff"></div>
     <span id="dateTop" style="font-size:11px;color:#cbd5e1;display:block"></span>
-    <button style="background:#ffcc33;border:none;padding:5px 9px;border-radius:6px;font-weight:bold;font-size:11px;margin-top:2px;cursor:pointer" onclick="document.getElementById('loginScreen').style.display='flex'">🚪 Lock</button>
+    <button style="background:#ffcc33;color:#062e1a;border:none;padding:5px 10px;border-radius:6px;font-weight:900;font-size:11px;margin-top:4px;cursor:pointer" onclick="document.getElementById('loginScreen').style.display='flex'">🚪 Lock</button>
   </div>
 </div>
-
+  
 <div class="topNav">
   <button id="b1" class="active" onclick="goPage('dash')">🏠 Dashboard</button>
   <button id="b2" onclick="goPage('clients')">👥 Clients</button>
@@ -559,6 +561,9 @@ async function backupData(){ var j=JSON.stringify({clients:clients,loans:loans,r
 function restoreData(inp){ var f=inp.files[0]; if(!f)return; var r=new FileReader(); r.onload=function(){ try{ var d=JSON.parse(r.result); clients=d.clients||clients; loans=d.loans||loans; repays=d.repays||repays; historyLog=d.history||historyLog; if(d.settings)SET=d.settings; saveAll(); refreshAll(); alert('Restored!'); }catch(e){ alert('Invalid backup'); } }; r.readAsText(f); }
 async function bootCashmere(){
   document.getElementById('dateTop').innerText=new Date().toDateString();
+    function tickClock(){ var el=document.getElementById('liveClock'); if(el) el.innerText=new Date().toLocaleTimeString(); }
+  tickClock(); setInterval(tickClock, 1000);
+  
   try{ var c=localStorage.getItem('sc3_c'),l=localStorage.getItem('sc3_l'),r=localStorage.getItem('sc3_r'),s=localStorage.getItem('cashmere_set'),h=localStorage.getItem('sc3_h'); if(c)clients=JSON.parse(c);if(l)loans=JSON.parse(l);if(r)repays=JSON.parse(r);if(s)SET=Object.assign(SET,JSON.parse(s));if(h)historyLog=JSON.parse(h); }catch(e){}
   if(hasPyApi()){
     var d=await window.pywebview.api.load_data();
