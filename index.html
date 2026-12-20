@@ -214,7 +214,12 @@ table{width:100%;border-collapse:collapse;font-size:11px}th,td{border:1px solid 
   <label>♻️ Restore Backup (choose .json file)</label><input type="file" id="restoreFile" accept=".json" onchange="restoreData(this)">
   <button class="btn btn-red" onclick="if(confirm('Delete all?')){localStorage.clear();location.reload();}">🗑️ DELETE ALL DATA</button>
 </div>
-
+<script>
+window.onerror = function(msg, url, line) {
+  alert('JS Error on line ' + line + ': ' + msg);
+};
+</script>
+  
   <script>
 var clients=[], loans=[], repays=[], historyLog=[];
 var curLoan=null, curClient=null, curLoanIndex=-1;
