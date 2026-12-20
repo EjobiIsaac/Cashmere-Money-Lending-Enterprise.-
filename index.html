@@ -153,16 +153,18 @@ function goPage(id){
   if(map[id]&&document.getElementById(map[id]))document.getElementById(map[id]).classList.add('active');
 }
 function doLogin(){
+  window.SET = window.SET || {company:'CASHMERE MONEY LENDING',phone:'0770960837',manager:'Isaac Savvy',pass:'1234',cloudUrl:''};
   var inp=document.getElementById('loginPass');
   var p=(inp?inp.value:'').trim();
-  if(p===(SET.pass||'1234')){
+  if(p===(window.SET.pass||'1234')){
     document.getElementById('loginScreen').style.display='none';
     goPage('dash');
-    try{if(typeof refreshAll==='function')refreshAll();}catch(e){console.error(e);}
+    try{if(typeof refreshAll==='function')refreshAll();}catch(e){}
   }else{
     alert('Wrong password! Default is 1234.');
   }
 }
+  
 async function bootCashmere(){
   var dt=document.getElementById('dateTop');if(dt)dt.innerText=new Date().toDateString();
   try{
