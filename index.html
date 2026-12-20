@@ -375,14 +375,15 @@ function sendWhatsApp(id){
   var c=getClient(id), bal=0, dueStr='';
   for(var i=0;i<loans.length;i++){ if(loans[i].clientId==id&&loans[i].status=='Active'){ bal+=Number(loans[i].balance); try{dueStr=new Date(loans[i].dueDate).toLocaleDateString();}catch(e){} } }
   var msg='Hello '+c.name+', this is '+SET.company+'. Reminder: Your balance is UGX '+fmt(bal)+' (Due: '+dueStr+'). Please pay today. Tel: '+SET.phone;
-  openExternal('https://wa.me);
+  openExternal('https://'+'wa.me/'+cleanPhone(c.phone)+'?text='+encodeURIComponent(msg));
 }
 
 function sendWhatsAppLoan(idx){
   var loan=loans[idx], c=getClient(loan.clientId);
   var msg='Hello '+c.name+', this is '+SET.company+'. Reminder: Your loan balance is UGX '+fmt(loan.balance)+', due '+new Date(loan.dueDate).toLocaleDateString()+'. Please pay today. Tel: '+SET.phone;
-  openExternal('https://wa.me);
-}
+  openExternal('https://'+'wa.me/'+cleanPhone(c.phone)+'?text='+encodeURIComponent(msg));
+               }
+  
 
 function saveSettings(){
   var newPhone=document.getElementById('sPhone').value.trim();
