@@ -132,35 +132,57 @@ function renderCashbook(){var q=(document.getElementById('cbSearch')?.value||'')
 function renderHistory(){var q=(document.getElementById('histSearch')?.value||'').toLowerCase();var from=document.getElementById('histFrom')?.value;var to=document.getElementById('histTo')?.value;var html='<table><tr><th>Date</th><th>Type</th><th>Client</th><th>Detail</th><th>Amount</th></tr>';var cnt=0;for(var i=historyLog.length-1;i>=0;i--){var h=historyLog[i];if(!inDateRange(h.date,from,to))continue;var hay=(h.client+' '+h.type+' '+h.detail).toLowerCase();if(q&&hay.indexOf(q)==-1)continue;cnt++;html+='<tr><td>'+h.date+'</td><td>'+h.type+'</td><td><b>'+h.client+'</b></td><td>'+h.detail+'</td><td>'+fmt(h.amount)+'</td></tr>';}html+='</table>';if(cnt==0)html='<p>No history yet.</p>';document.getElementById('historyList').innerHTML=html;}
 function renderReports(){var from=document.getElementById('repFrom')?.value;var to=document.getElementById('repTo')?.value;var q=(document.getElementById('repSearch')?.value||'').toLowerCase();var given=0,coll=0,out=0,profit=0,overdueCnt=0;var now=new Date();for(var i=0;i<loans.length;i++){given+=Number(loans[i].amount||0);out+=Number(loans[i].balance||0);profit+=(Number(loans[i].total||0)-Number(loans[i].amount||0));if(loans[i].status=='Active'&&new Date(loans[i].dueDate)<now)overdueCnt++;}for(var i=0;i<repays.length;i++){if(!inDateRange(repays[i].date,from,to))continue;if(q&&(repays[i].clientName||'').toLowerCase().indexOf(q)==-1)continue;coll+=Number(repays[i].amount||0);}var html='<div class="kpi"><div><small>📤 GIVEN</small><br><b>UGX '+fmt(given)+'</b></div><div><small>💵 COLLECTED</small><br><b>UGX '+fmt(coll)+'</b></div><div><small>⚠️ OUTSTANDING</small><br><b>UGX '+fmt(out)+'</b></div><div><small>💎 PROFIT</small><br><b>UGX '+fmt(profit)+'</b></div></div><p>⚠️ Overdue Active Loans: <b>'+overdueCnt+'</b></p>';document.getElementById('reportsContent').innerHTML=html;}
 function cleanCSV(v){v=String(v==null?'':v);if(v.indexOf(',')>-1||v.indexOf('"')>-1||v.indexOf('\n')>-1){return '"'+v.replace(/"/g,'""')+'"';}return v;}
- function doLogin(){
-  var p=(document.getElementById('loginPass').value||'').trim();
+ </script>
+<script>
+function fixLoanStatus(){
+  for(var i=0;i<loans.length;i++){
+    if(Number(loans[i].balance||0)<=0){loans[i].balance=0;loans[i].status='Paid';}
+  }
+}
+function applyBranding(){
+  var tc=document.getElementById('topCompany');if(tc)tc.innerText=SET.company||'CASHMERE MONEY LENDING';
+  var tp=document.getElementById('topPhone');if(tp)tp.innerText='Savvy-soft Technologies - Tel: '+(SET.phone||'0770960837');
+  var dt=document.getElementById('dashTitle');if(dt)dt.innerText='💰 '+(SET.company||'CASHMERE MONEY LENDING');
+}
+function goPage(id){
+  ['dash','clients','loans','repay','payments','cashbook','history','reports','overdue','settings'].forEach(function(p){
+    var el=document.getElementById(p);if(el)el.style.display=(p===id?'block':'none');
+  });
+  document.querySelectorAll('.bottomNav button,.bottomNav2 button').forEach(function(b){b.classList.remove('active');});
+  var map={dash:'b1',clients:'b2',loans:'b3',repay:'b4',settings:'b5',overdue:'b6',payments:'c1',cashbook:'c2',history:'c3',reports:'c4'};
+  if(map[id]&&document.getElementById(map[id]))document.getElementById(map[id]).classList.add('active');
+}
+function doLogin(){
+  var inp=document.getElementById('loginPass');
+  var p=(inp?inp.value:'').trim();
   if(p===(SET.pass||'1234')){
     document.getElementById('loginScreen').style.display='none';
-    refreshAll();
+    goPage('dash');
+    try{if(typeof refreshAll==='function')refreshAll();}catch(e){console.error(e);}
   }else{
     alert('Wrong password! Default is 1234.');
   }
 }
 async function bootCashmere(){
-  document.getElementById('dateTop').innerText=new Date().toDateString();
+  var dt=document.getElementById('dateTop');if(dt)dt.innerText=new Date().toDateString();
   try{
     var c=localStorage.getItem('sc3_c'),l=localStorage.getItem('sc3_l'),r=localStorage.getItem('sc3_r'),s=localStorage.getItem('cashmere_set'),h=localStorage.getItem('sc3_h');
     if(c)clients=JSON.parse(c);if(l)loans=JSON.parse(l);if(r)repays=JSON.parse(r);if(s)SET=Object.assign(SET,JSON.parse(s));if(h)historyLog=JSON.parse(h);
   }catch(e){}
-  if(hasPyApi()){
+  if(typeof hasPyApi==='function'&&hasPyApi()){
     var d=await window.pywebview.api.load_data();
     if(d){clients=d.clients||clients;loans=d.loans||loans;repays=d.repays||repays;historyLog=d.history||historyLog;if(d.settings)SET=Object.assign(SET,d.settings);}
     licInfo=await window.pywebview.api.get_license();
     document.getElementById('machineIdDisplay').innerText=licInfo.machine_id;
-    updateLicBadge();
+    if(typeof updateLicBadge==='function')updateLicBadge();
     if(licInfo.status=='licensed'){document.getElementById('licenseScreen').style.display='none';document.getElementById('loginScreen').style.display='flex';}
     else if(licInfo.status=='trial'){document.getElementById('licLockMsg').innerText='Free Trial Active ('+licInfo.days_left+' days left). Send Machine ID to Isaac Savvy (0770960837) for full activation.';document.getElementById('trialBtn').style.display='block';document.getElementById('licenseScreen').style.display='flex';document.getElementById('loginScreen').style.display='none';}
     else{document.getElementById('licLockMsg').innerText=licInfo.message||'Trial expired! Send your Machine ID to Isaac Savvy (0770960837) to unlock.';document.getElementById('trialBtn').style.display='none';document.getElementById('licenseScreen').style.display='flex';document.getElementById('loginScreen').style.display='none';}
   }else{
     licInfo={status:'trial',days_left:14,machine_id:'WEB-PREVIEW'};
-    updateLicBadge();
+    if(typeof updateLicBadge==='function')updateLicBadge();
   }
-  refreshAll();
+  try{if(typeof refreshAll==='function')refreshAll();}catch(e){}
 }
 window.addEventListener('pywebviewready',bootCashmere);
 window.addEventListener('DOMContentLoaded',bootCashmere);
